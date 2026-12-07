@@ -1,21 +1,15 @@
 #!/usr/bin/env python3
 import subprocess
 
-
 def echo_validator(text: str) -> bool:
 
-    # 1. Store the filename in a variable
-    file = "echo_validator.cpp"
+    file_name = "echo_validator.cpp"
     executable = "./a.out"
-    # 2. Compile the C++ file (swap "clang++" with "g++" if needed by your machine)
-    subprocess.run(["clang++", file], capture_output=True, text=True)
+    compiler = "clang++"
 
-    # 3. Execute and pass the python list elements safely as sequential system arguments
-    result = subprocess.run([executable, text], capture_output=True, text=True)
-
-    stdout = result.stdout.strip()
-    # C prints "1" for palindrome, "0" otherwise
-    return stdout == "1"
+    subprocess.call([compiler, file_name])
+    stdout = subprocess.call([executable, text])
+    return stdout == 1
 
 
 if __name__ == "__main__":

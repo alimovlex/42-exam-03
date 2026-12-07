@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
 import subprocess
 
-
 def whisper_cipher(text: str, shift: int) -> str:
 
-    # 1. Store the filename in a variable
-    file = "whisper_cipher.cpp"
+    file_name = "whisper_cipher.cpp"
     executable = "./a.out"
-    # 2. Compile the C file (swap "clang++" with "g++" if needed by your machine)
-    subprocess.run(["clang++", file], capture_output=True, text=True)
+    compiler = "clang++"
 
-    # 3. Execute and pass the python list elements safely as sequential system arguments
+    subprocess.call([compiler, file_name])
     result = subprocess.run(
         [executable, text, str(shift)], capture_output=True, text=True
     )

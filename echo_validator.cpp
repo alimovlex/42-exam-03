@@ -1,6 +1,6 @@
 #include <iostream>
 
-bool is_echo_palindrome(const std::string& str)
+int is_echo_palindrome(const std::string& str)
 {
     std::string filtered_str;
     std::string::const_iterator it_start, it_end;
@@ -11,7 +11,7 @@ bool is_echo_palindrome(const std::string& str)
             filtered_str.push_back(static_cast<char>(std::tolower(ch)));
     // 2. Return false if empty
     if (filtered_str.empty())
-        return false;
+        return 0;
 
     // 3. Converging iterators
     it_start = filtered_str.cbegin();
@@ -20,23 +20,22 @@ bool is_echo_palindrome(const std::string& str)
     while (it_start < it_end)
     {
         if (*it_start != *it_end)
-            return false;
+            return 0;
         it_start++;
         it_end--;
     }
 
-    return true;
+    return 1;
 }
 
 int main(int argc, char **argv)
 {
     if (argc < 2)
-        std::cout << "0" << std::endl;
+        return 0;
     else
     {
         std::string str = *++argv;
-        int res = is_echo_palindrome(str);
-        std::cout << res << std::endl;
+        return is_echo_palindrome(str);
     }
     return 0;
 }

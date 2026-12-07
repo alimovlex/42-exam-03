@@ -11,7 +11,6 @@ void ft_inter(const std::string &s1, const std::string &s2)
             std::cout << ch;
         pos++;
     }
-    std::cout << std::endl;
     /*
     std::string::const_iterator it_s1 = s1.cbegin();
     std::size_t pos = 0; // Tracks our search offset in s2

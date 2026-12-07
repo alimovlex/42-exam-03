@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import subprocess
-import os
 import pathlib
 
 c_code = r"""
@@ -15,12 +14,12 @@ int main(int argc, char **argv)
 """
 
 file_name = "main.c"
-compiler = "clang "
+compiler = "clang"
 executable = "./a.out "
 argv = "1 2 3 4 5 6"
 
 pathlib.Path(file_name).write_text(c_code)
-os.system(compiler + file_name)
+subprocess.call([compiler, file_name])
 a_out = subprocess.getoutput(executable + argv)
 print(a_out.split())
 

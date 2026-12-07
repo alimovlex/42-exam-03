@@ -1,23 +1,14 @@
 #!/usr/bin/env python3
 import subprocess
 
-
 def number_base_converter(number: str, from_base: int, to_base: int) -> str:
-
-    # 1. Store the filename in a variable
-    file = "atoi_base.cpp"
+    file_name = "atoi_base.cpp"
+    compiler = "clang++"
     executable = "./a.out"
-    # 2. Compile the C++ file (swap "clang++" with "g++" if needed by your machine)
-    subprocess.run(["clang++", file], capture_output=True, text=True)
 
-    # 3. Execute and pass the python list elements safely as sequential system arguments
-    result = subprocess.run(
-        [executable, str(number), str(from_base), str(to_base)],
-        capture_output=True,
-        text=True,
-    )
-
-    stdout = result.stdout.strip()
+    subprocess.call([compiler, file_name])
+    result = subprocess.run([executable, number, str(from_base), str(to_base)], capture_output=True, text=True)
+    stdout = result.stdout
     return stdout
 
 

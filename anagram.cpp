@@ -3,7 +3,7 @@
 #include <array>
 #include <cctype>
 
-void ft_anagram(const std::string &s1, const std::string &s2)
+int ft_anagram(const std::string &s1, const std::string &s2)
 {
     // std::array zero-initializes all 26 elements
     std::array<int, 26> counts{};
@@ -20,26 +20,21 @@ void ft_anagram(const std::string &s1, const std::string &s2)
 
     // Verify all frequency counts returned to 0
     for (int count : counts)
-    {
         if (count != 0)
-        {
-            std::cout << "0" << std::endl;
-            return;
-        }
-    }
+            return 0;
 
-    std::cout << "1" << std::endl;
+    return 1;
 }
 
 int main(int argc, char** argv)
 {
     if (argc < 3)
-        std::cout << "0" << std::endl;
+        return 0;
     else
     {
         std::string s1 = *++argv;
         std::string s2 = *++argv;
-        ft_anagram(s1, s2);
+        return ft_anagram(s1, s2);
     }
     return 0;
 }

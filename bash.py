@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
 import subprocess
+import os
+import pathlib
 
 # Running a multi-line Bash script
 bash_script = """
@@ -11,5 +13,10 @@ for i in {1..3}; do
 done
 """
 
-subprocess.run(bash_script, shell=True, executable="/bin/bash")
+script_name = "run.sh"
+shell_name = "bash "
 
+pathlib.Path(script_name).write_text(bash_script)
+os.system(shell_name + script_name)
+subprocess.run([shell_name + script_name], shell=True)
+subprocess.call([shell_name + script_name], shell=True)

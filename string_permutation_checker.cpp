@@ -2,7 +2,7 @@
 #include <array>
 #include <vector>
 
-void ft_string_permutation_checker(const std::vector<std::string> &args)
+int ft_string_permutation_checker(const std::vector<std::string> &args)
 {
     // Access the first two string references via vector iterator
     std::vector<std::string>::const_iterator args_itr;
@@ -32,25 +32,22 @@ void ft_string_permutation_checker(const std::vector<std::string> &args)
     for (auto itr = counts.begin(); itr != counts.end(); ++itr)
     {
         if (*itr != 0)
-        {
-            std::cout << "0" << std::endl;
-            return;
-        }
+            return 0;
     }
 
-    std::cout << "1" << std::endl;
+    return 1;
 }
 
 int main(int argc, char **argv)
 {
     if (argc < 3)
-        std::cout << "1" << std::endl;
+        return 1;
     else
     {
         std::vector<std::string> args;
         while(*++argv)
             args.push_back(*argv);
-        ft_string_permutation_checker(args);
+        return ft_string_permutation_checker(args);
     }
     return 0;
 }

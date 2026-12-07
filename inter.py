@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 import subprocess
 
-
 def inter(s1: str, s2: str) -> str:
 
-    # 1. Store the filename in a variable
-    file = "inter.cpp"
+    file_name = "inter.cpp"
     executable = "./a.out"
-    # 2. Compile the C file (swap "clang" with "gcc" if needed by your machine)
-    subprocess.run(["clang++", file], capture_output=True, text=True)
+    compiler = "clang++"
 
-    # 3. Execute and pass the python list elements safely as sequential system arguments
+    subprocess.call([compiler, file_name])
     result = subprocess.run([executable, s1, s2], capture_output=True, text=True)
-    stdout = result.stdout.strip()
+    stdout = result.stdout
     return stdout
 
 

@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 import subprocess
 
-
 def bracket_validator(s: str) -> bool:
     # Run the C program, pass the string as a single argument
-    file = "bracket_validator.cpp"
+    file_name = "bracket_validator.cpp"
     executable = "./a.out"
-    # Write C++ code to file and compile once
-    subprocess.run(["clang++", file], capture_output=True, text=True)
-    # 3. Execute and pass the python list elements safely as sequential system arguments
-    proc = subprocess.run([executable, s], capture_output=True, text=True)
+    compiler = "clang++"
+
+    subprocess.call([compiler, file_name])
+    stdout = subprocess.call([executable, s])
     # Exit code 0 => valid, non‑zero => invalid
-    return proc.returncode == 0
+    return stdout == 0
 
 
 if __name__ == "__main__":

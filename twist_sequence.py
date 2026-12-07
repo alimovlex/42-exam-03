@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
 import subprocess
 
-
 def twist_sequence(arr: list[int], k: int) -> list[int]:
 
-    # 1. Store the filename in a variable
-    file = "twist_sequence.cpp"
+    file_name = "twist_sequence.cpp"
     executable = "./a.out"
-    # 2. Compile the C file (swap "clang++" with "g++" if needed by your machine)
-    subprocess.run(["clang++", file], capture_output=True, text=True)
+    compiler = "clang++"
+
+    subprocess.call([compiler, file_name])
     cmd_args = [executable, str(len(arr)), str(k)] + [str(x) for x in arr]
-    # 3. Execute and pass the python list elements safely as sequential system arguments
     result = subprocess.run(cmd_args, capture_output=True, text=True)
 
-    stdout = result.stdout.strip()
-    return [int(x) for x in stdout.split()]
+    stdout = result.stdout.split()
+    return [int(x) for x in stdout]
 
 
 if __name__ == "__main__":

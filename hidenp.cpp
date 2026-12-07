@@ -1,6 +1,6 @@
 #include <iostream>
 
-void ft_hidenp(const std::string &s1, const std::string &s2)
+int ft_hidenp(const std::string &s1, const std::string &s2)
 {
     std::string::const_iterator it_s1 = s1.cbegin();
     std::size_t pos = 0; // Search starting index in s2
@@ -18,9 +18,9 @@ void ft_hidenp(const std::string &s1, const std::string &s2)
 
     // Check if s1's iterator reached the end
     if (it_s1 == s1.cend())
-        std::cout << "1" << std::endl;
+        return 1;
     else
-        std::cout << "0" << std::endl;
+        return 0;
 
     /*  Range-based for loop (for-each character in s2)
     //std::string::const_iterator it_s2 = s2.cbegin();
@@ -37,18 +37,17 @@ void ft_hidenp(const std::string &s1, const std::string &s2)
     }
     */
 
-
 }
 
 int main(int argc, char **argv)
 {
     if (argc != 3)
-        std::cout << std::endl;
+        return 0;
     else
     {
         std::string s1 = *++argv;
         std::string s2 = *++argv;
-        ft_hidenp(s1, s2);
+        return ft_hidenp(s1, s2);
     }
     return 0;
 }

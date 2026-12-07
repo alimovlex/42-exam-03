@@ -31,7 +31,7 @@ int ft_atoi_base(const std::string &str, int from_base, int to_base)
     // Ensure there is at least one digit character remaining
     if (it == str.end())
     {
-        std::cout << "ERROR" << std::endl;
+        std::cout << "ERROR";
         return 1;
     }
 
@@ -43,7 +43,7 @@ int ft_atoi_base(const std::string &str, int from_base, int to_base)
 
         if (digit == -1 || digit >= from_base)
         {
-            std::cout << "ERROR" << std::endl;
+            std::cout << "ERROR";
             return 1;
         }
 
@@ -54,7 +54,7 @@ int ft_atoi_base(const std::string &str, int from_base, int to_base)
     // Special case for zero
     if (decimal == 0)
     {
-        std::cout << "0" << std::endl;
+        std::cout << "0";
         return 0;
     }
 
@@ -76,7 +76,7 @@ int ft_atoi_base(const std::string &str, int from_base, int to_base)
 
     // Reverse string and output
     std::reverse(result.begin(), result.end());
-    std::cout << result << std::endl;
+    std::cout << result;
 
     return 0;
 }
@@ -85,7 +85,7 @@ int main(int argc, char **argv)
 {
     if (argc != 4)
     {
-        std::cout << "ERROR" << std::endl;
+        std::cout << "ERROR";
         return 1;
     }
 
@@ -99,13 +99,13 @@ int main(int argc, char **argv)
     }
     catch (const std::exception &e)
     {
-        std::cout << "ERROR" << std::endl;
+        std::cout << "ERROR";
         return 1;
     }
 
     if (from_base < 2 || from_base > 36 || to_base < 2 || to_base > 36 || str.empty())
     {
-        std::cout << "ERROR" << std::endl;
+        std::cout << "ERROR";
         return 1;
     }
     else
