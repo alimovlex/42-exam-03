@@ -7,50 +7,29 @@ cpp_code = r"""
 #include <vector>
 #include <string>
 #include <algorithm>
-#include <cctype>
 
 int vowel_count(const std::string& str)
 {
     int counter = 0;
     const std::string vowels = "aeiou";
     for (auto chr : str)
-    {
-        char lower = std::tolower(chr);
-	if (vowels.find(lower) != std::string::npos)
-		counter++;
-	/*
-        switch (lower)
-        {
-            case 'a':
-            case 'e':
-            case 'i':
-            case 'o':
-            case 'u':
-                counter++;
-            default:
-                break;
-        }
-	*/
-    }
+        if (vowels.find(std::tolower(chr)) != std::string::npos)
+            counter++;
     return counter;
 }
 
-bool cryptic_less(const std::string& a, const std::string& b)
+bool cryptic_sort(const std::string& current_string, const std::string& next_string)
 {
-    // 1. shorter length first
-    if (a.size() != b.size())
-        return a.size() < b.size();
+    if (current_string.size() != next_string.size())
+        return next_string.size() > current_string.size();
 
-    // 2. case-insensitive lexicographical order
-    for (size_t i = 0; i < a.size(); ++i) {
-        char ca = static_cast<char>(std::tolower(static_cast<unsigned char>(a[i])));
-        char cb = static_cast<char>(std::tolower(static_cast<unsigned char>(b[i])));
-        if (ca != cb)
-            return ca < cb;
-    }
+    for (auto it1 = current_string.begin(), it2 = next_string.begin();
+         it1 != current_string.end() && it2 != next_string.end();
+         ++it1, ++it2)
+        if (std::tolower(*it1) != std::tolower(*it2))
+            return *it2 > *it1;
 
-    // 3. fewer vowels first
-    return vowel_count(a) < vowel_count(b);
+    return vowel_count(next_string) > vowel_count(current_string);
 }
 
 int main(int argc, char** argv)
@@ -59,14 +38,14 @@ int main(int argc, char** argv)
     	return -1;
     else
     {
-    std::vector<std::string> args {};
-    while(*++argv)
-        args.push_back(*argv);
+        std::vector<std::string> args {};
+        while(*++argv)
+            args.push_back(*argv);
 
-    std::stable_sort(args.begin(), args.end(), cryptic_less);
+        std::stable_sort(args.begin(), args.end(), cryptic_sort);
 
-    for (std::string &str: args)
-        std::cout << str << std::endl;
+        for (std::string &str: args)
+            std::cout << str << std::endl;
     }
     return 0;
 }
