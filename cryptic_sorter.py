@@ -20,14 +20,14 @@ int vowel_count(const std::string& str)
 
 bool cryptic_sort(const std::string& current_string, const std::string& next_string)
 {
-    if (current_string.size() != next_string.size())
+    if (next_string.size() != current_string.size())
         return next_string.size() > current_string.size();
 
     for (auto it1 = current_string.begin(), it2 = next_string.begin();
          it1 != current_string.end() && it2 != next_string.end();
          ++it1, ++it2)
-        if (std::tolower(*it1) != std::tolower(*it2))
-            return *it2 > *it1;
+        if (std::tolower(*it2) != std::tolower(*it1))
+            return std::tolower(*it2) > std::tolower(*it1);
 
     return vowel_count(next_string) > vowel_count(current_string);
 }
