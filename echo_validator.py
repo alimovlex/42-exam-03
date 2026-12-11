@@ -1,15 +1,52 @@
 #!/usr/bin/env python3
 import subprocess
+import pathlib
+
+cpp_code = r"""
+#include <iostream>
+
+int echo_validator(const std::string& str)
+{
+    std::string filtered_str{};
+
+    for (char ch : str)
+        if (std::isalpha(ch))
+            filtered_str.push_back(std::tolower(ch));
+
+    if (filtered_str.empty())
+        return 0;
+
+    for (auto it_start = filtered_str.cbegin(), it_end = filtered_str.cend() - 1; it_start < it_end; ++it_start, --it_end)
+        if (*it_start != *it_end)
+            return 0;
+
+    return 1;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc < 2)
+        return 0;
+    else
+    {
+        std::string str = *++argv;
+        int status = echo_validator(str);
+        return status;
+    }
+}
+"""
 
 def echo_validator(text: str) -> bool:
 
-    file_name = "echo_validator.cpp"
+    file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
 
-    subprocess.call([compiler, file_name])
-    stdout = subprocess.call([executable, text])
-    return stdout == 1
+    pathlib.Path(file_name).write_text(cpp_code)
+    subprocess.run([compiler, file_name])
+    result = subprocess.run([executable, text])
+    returncode = result.returncode
+    return returncode == 1
 
 
 if __name__ == "__main__":

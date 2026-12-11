@@ -48,8 +48,8 @@ int main(int argc, char** argv)
         return 0;
     else
     {
-        std::string args = *++argv;
-        int status = bracket_checker(args);
+        std::string str = *++argv;
+        int status = bracket_checker(str);
         return status;
     }
 }
@@ -60,13 +60,11 @@ def bracket_validator(s: str) -> bool:
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
-    flags = "-Wno-deprecated-declarations"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, file_name, flags])
+    subprocess.run([compiler, file_name])
     result = subprocess.run([executable, s])
     returncode = result.returncode
-    # Exit code 0 => valid, non‑zero => invalid
     return returncode == 0
 
 
