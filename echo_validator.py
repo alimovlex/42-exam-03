@@ -8,7 +8,7 @@ cpp_code = r"""
 int echo_validator(const std::string& str)
 {
     std::string filtered_str{};
-
+    std::string::const_iterator it_start, it_end;
     for (char ch : str)
         if (std::isalpha(ch))
             filtered_str.push_back(std::tolower(ch));
@@ -16,10 +16,21 @@ int echo_validator(const std::string& str)
     if (filtered_str.empty())
         return 0;
 
+    it_start = filtered_str.cbegin();
+    it_end = filtered_str.cend() - 1;
+
+    while (it_start < it_end)
+    {
+        if (*it_start != *it_end)
+            return 0;
+        it_start++;
+        it_end--;
+    }
+    /*
     for (auto it_start = filtered_str.cbegin(), it_end = filtered_str.cend() - 1; it_start < it_end; ++it_start, --it_end)
         if (*it_start != *it_end)
             return 0;
-
+    */
     return 1;
 }
 

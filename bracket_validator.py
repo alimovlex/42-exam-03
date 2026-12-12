@@ -56,7 +56,6 @@ int main(int argc, char** argv)
 """
 
 def bracket_validator(s: str) -> bool:
-    # Run the C program, pass the string as a single argument
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
