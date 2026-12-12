@@ -2,7 +2,7 @@
 import subprocess
 import pathlib
 
-c_code = """
+c_code = r"""
 #include <ctype.h>
 
 int ft_pattern_tracker(char *str)

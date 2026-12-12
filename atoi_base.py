@@ -2,7 +2,7 @@
 import subprocess
 import pathlib
 
-cpp_code = """
+cpp_code = r"""
 #include <iostream>
 #include <algorithm>
 #include <charconv>

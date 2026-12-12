@@ -2,7 +2,7 @@
 import subprocess
 import pathlib
 
-c_code="""
+c_code = r"""
 #include <unistd.h>
 
 int ft_strchr(char *s2, char s1)

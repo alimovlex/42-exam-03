@@ -2,7 +2,7 @@
 import subprocess
 import pathlib
 
-cpp_code = """
+cpp_code = r"""
 #include <iostream>
 
 int ft_pattern_tracker(std::string &str)

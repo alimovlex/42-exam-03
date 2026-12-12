@@ -2,7 +2,7 @@
 import subprocess
 import pathlib
 
-c_code="""
+c_code = r"""
 #include <stdio.h>
 
 int ft_hidenp(char *s1, char *s2)
