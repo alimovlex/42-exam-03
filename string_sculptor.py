@@ -6,24 +6,28 @@ cpp_code = """
 #include <cctype>
 #include <iostream>
 #include <string>
-#include <algorithm>
 
-void ft_string_sculptor(std::string str)
+void ft_sculpt_char(char &ch)
+{
+    static int letters = 0;
+    const unsigned char uc = ch;
+
+    if (std::isalpha(uc))
+    {
+        if (letters % 2)
+            ch = std::toupper(uc);
+        else
+            ch = std::tolower(uc);
+        letters++;
+    }
+}
+
+void ft_string_sculptor(std::string &str)
 {
     int letters = 0;
-
-	std::for_each(str.begin(), str.end(), [&letters](char &ch)
-	{
-        const unsigned char uc = ch;
-        if (std::isalpha(uc))
-        {
-            if (letters % 2)
-                ch = std::toupper(uc);
-            else
-                ch = std::tolower(uc);
-            letters++;
-        }
-    });
+    for (char &ch:str)
+    	ft_sculpt_char(ch);
+    //std::for_each(str.begin(), str.end(), ft_sculpt_char);
     std::cout << str;
 }
 
@@ -38,7 +42,6 @@ int main(int argc, char **argv)
         return 0;
     }
 }
-
 """
 
 def string_sculptor(text: str) -> str:
