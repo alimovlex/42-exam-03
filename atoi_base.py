@@ -1,12 +1,81 @@
 #!/usr/bin/env python3
 import subprocess
+import pathlib
+
+cpp_code = """
+#include <iostream>
+#include <algorithm>
+#include <charconv>
+#include <stdexcept>
+#include <string>
+#include <array>
+
+char ft_to_upper(char c)
+{
+    return std::toupper(c);
+}
+
+bool is_valid_base(int base)
+{
+    if (base >= 2 && base <= 36)
+        return true;
+    else
+        return false;
+}
+
+std::string ft_convert_base(const std::string &str, int &from_base, int &to_base)
+{
+    if (!is_valid_base(from_base) || !is_valid_base(to_base))
+        return "ERROR";
+
+    // stoll skips leading spaces, reads the sign and parses the digits in from_base
+    std::size_t pos = 0;
+    long long value = std::stoll(str, &pos, from_base);
+    if (pos != str.size())
+        return "ERROR";
+
+    // to_chars writes the value in to_base (lowercase), so uppercase it afterwards
+    std::array<char, 72> buf{};
+    auto conversion_status = std::to_chars(buf.data(), buf.data() + buf.size(), value, to_base);
+    if (conversion_status.ec != std::errc{}) //is error code found?
+        return "ERROR";
+
+    std::string result(buf.data(), conversion_status.ptr);
+    std::transform(result.begin(), result.end(), result.begin(), ft_to_upper);
+        return result;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 4)
+    {
+        std::cout << "ERROR";
+        return 1;
+    }
+    try
+    {
+        std::string str = *++argv, number{};
+        int from_base = std::stoi(*++argv);
+        int to_base = std::stoi(*++argv);
+        number = ft_convert_base(str, from_base, to_base);
+        std::cout << number;
+    }
+    catch (const std::exception &)
+    {
+        std::cout << "ERROR";
+        return 1;
+    }
+    return 0;
+}
+"""
 
 def number_base_converter(number: str, from_base: int, to_base: int) -> str:
-    file_name = "atoi_base.cpp"
+    file_name = "main.cpp"
     compiler = "clang++"
     executable = "./a.out"
 
-    subprocess.call([compiler, file_name])
+    pathlib.Path(file_name).write_text(cpp_code)
+    subprocess.run([compiler, file_name])
     result = subprocess.run([executable, number, str(from_base), str(to_base)], capture_output=True, text=True)
     stdout = result.stdout
     return stdout
