@@ -1,23 +1,79 @@
 #!/usr/bin/env python3
 import subprocess
+import pathlib
+
+cpp_code = r"""
+#include <iostream>
+#include <string>
+#include <vector>
+
+void ft_mirror_matrix(const std::vector<std::string> &args)
+{
+    auto itr = args.begin();
+    const int cols = std::stoi(*++itr);
+    const std::vector<std::string> cells(++itr, args.end());
+    std::string line{};
+    int count = 0;
+
+    for (const auto &cell : cells)
+    {
+        if (!line.empty())
+            line.insert(0, " ");
+        line.insert(0, cell);
+
+        count++;
+
+        if (count == cols)
+        {
+            std::cout << line << std::endl;
+            line.clear();
+            count = 0;
+        }
+    }
+}
+
+int main(int argc, char **argv)
+{
+    if (argc < 3)
+        return 0;
+    else
+    {
+        std::vector<std::string> args{};
+        while(*++argv)
+            args.push_back(*argv);
+        ft_mirror_matrix(args);
+        return 0;
+    }
+}
+"""
 
 def mirror_matrix(matrix: list[list[int]]) -> list[list[int]]:
 
-    file_name = "mirror_matrix.cpp"
+    if not matrix:
+        return []
+
+    file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
 
-    subprocess.call([compiler, file_name])
-    flat_args = [str(item) for row in matrix for item in row]
-    # 3. Execute and pass the python list elements safely as sequential system arguments
-    result = subprocess.run(
-        [executable, str(len(matrix)), str(len(matrix[0]))] + flat_args,
-        capture_output=True,
-        text=True,
-    )
+    pathlib.Path(file_name).write_text(cpp_code)
+    subprocess.run([compiler, file_name])
+    command = [executable, str(len(matrix)), str(len(matrix[0]))]
 
-    stdout = result.stdout.strip()
-    return [[int(x) for x in line.split()] for line in stdout.split("\n") if line]
+    for row in matrix:
+        for item in row:
+            command.append(str(item))
+
+    result = subprocess.run(command, capture_output=True, text=True)
+
+    mirrored = []
+    for line in result.stdout.splitlines():
+        numbers = []
+        for word in line.split():
+            numbers.append(int(word))
+        if numbers:
+            mirrored.append(numbers)
+    return mirrored
 
 
 if __name__ == "__main__":
