@@ -8,17 +8,15 @@ cpp_code = r"""
 
 int ft_hidenp(const std::string &s1, const std::string &s2)
 {
-    auto it_s2 = s2.begin();
+    auto itr = s2.begin();
 
-    for (auto it_s1 = s1.begin(); it_s1 != s1.end(); ++it_s1)
+    for (char chr : s1)
     {
-        auto found = std::find(it_s2, s2.end(), *it_s1);
-        if (found == s2.end())
+        itr = std::find(itr, s2.end(), chr);
+        if (itr == s2.end())
             return 0;
-        found++;
-        it_s2 = found;
+        itr++;
     }
-
     return 1;
 }
 
