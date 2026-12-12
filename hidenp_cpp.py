@@ -2,25 +2,24 @@
 import subprocess
 import pathlib
 
-cpp_code="""
-#include <iostream>
+cpp_code = r"""
+#include <algorithm>
+#include <string>
 
-int ft_hidenp(std::string &s1, std::string &s2)
+int ft_hidenp(const std::string &s1, const std::string &s2)
 {
-    auto it_s1 = s1.begin(), it_s2 = s2.begin();
+    auto it_s2 = s2.begin();
 
-    while (it_s2 != s2.end() && it_s1 != s1.end())
+    for (auto it_s1 = s1.begin(); it_s1 != s1.end(); ++it_s1)
     {
-        if (*it_s1 == *it_s2)
-            it_s1++;
-        it_s2++;
+        auto found = std::find(it_s2, s2.end(), *it_s1);
+        if (found == s2.end())
+            return 0;
+        found++;
+        it_s2 = found;
     }
 
-    // Check if s1's iterator reached the end
-    if (it_s1 == s1.end())
-        return 1;
-    else
-        return 0;
+    return 1;
 }
 
 int main(int argc, char **argv)
