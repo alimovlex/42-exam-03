@@ -39,7 +39,7 @@ def inter(s1: str, s2: str) -> str:
     compiler = "clang++"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.call([compiler, file_name])
+    subprocess.run([compiler, file_name])
     result = subprocess.run([executable, s1, s2], capture_output=True, text=True)
     stdout = result.stdout
     return stdout

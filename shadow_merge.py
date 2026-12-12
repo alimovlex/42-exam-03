@@ -1,22 +1,70 @@
 #!/usr/bin/env python3
 import subprocess
+import pathlib
+
+cpp_code = r"""
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <vector>
+
+int ft_stoi(const std::string &s)
+{
+    return std::stoi(s);
+}
+
+void ft_shadow_merge(std::vector<std::string> &args)
+{
+    std::vector<int> arr(args.size());
+    auto itr = arr.begin();
+    std::transform(args.begin(), args.end(), itr, ft_stoi);
+
+    auto first  = itr + 2;
+    auto middle = first + *itr;
+    auto last   = middle + *(itr + 1);
+
+    std::inplace_merge(first, middle, last);
+    for (auto it = first; it != last; ++it)
+        std::cout << *it << " ";
+}
+
+
+int main(int argc, char **argv)
+{
+    if (argc < 3)
+        std::cout << std::endl;
+    else
+    {
+        std::vector<std::string> args{};
+        while(*++argv)
+            args.push_back(*argv);
+        ft_shadow_merge(args);
+    }
+}
+"""
 
 def shadow_merge(list1: list[int], list2: list[int]) -> list[int]:
 
-    file_name = "shadow_merge.cpp"
+    file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
+    flags = "-Wno-deprecated-declarations"
 
-    subprocess.call([compiler, file_name])
-    cmd_args = (
-        [executable, str(len(list1)), str(len(list2))]
-        + [str(x) for x in list1]
-        + [str(x) for x in list2]
-    )
+    pathlib.Path(file_name).write_text(cpp_code)
+    subprocess.run([compiler, file_name, flags])
+    cmd_args = [executable, str(len(list1)), str(len(list2))]
+
+    for number in list1:
+        cmd_args.append(str(number))
+
+    for number in list2:
+        cmd_args.append(str(number))
 
     result = subprocess.run(cmd_args, capture_output=True, text=True)
-    stdout = result.stdout.strip()
-    return [int(x) for x in stdout.split()]
+
+    stdout = result.stdout.split()
+    return list(map(int, stdout))
 
 
 if __name__ == "__main__":
