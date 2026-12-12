@@ -23,11 +23,13 @@ int main(int argc, char **argv)
 {
     if (argc != 3)
         return 0;
-
-    const std::string s1 = *++argv;
-    const std::string s2 = *++argv;
-    ft_inter(s1, s2);
-    return 0;
+    else
+    {
+        const std::string s1 = *++argv;
+        const std::string s2 = *++argv;
+        ft_inter(s1, s2);
+        return 0;
+    }
 }
 """
 
