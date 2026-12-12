@@ -26,19 +26,19 @@ bool is_valid_base(int base)
 std::string ft_convert_base(const std::string &str, int &from_base, int &to_base)
 {
     if (!is_valid_base(from_base) || !is_valid_base(to_base))
-        return "ERROR";
+        throw std::invalid_argument("base must be between 2 and 36");
 
     // stoll skips leading spaces, reads the sign and parses the digits in from_base
     std::size_t pos = 0;
     long long value = std::stoll(str, &pos, from_base);
     if (pos != str.size())
-        return "ERROR";
+        throw std::invalid_argument("invalid digit");
 
     // to_chars writes the value in to_base (lowercase), so uppercase it afterwards
     std::array<char, 72> buf{};
     auto conversion_status = std::to_chars(buf.data(), buf.data() + buf.size(), value, to_base);
     if (conversion_status.ec != std::errc{}) //is error code found?
-        return "ERROR";
+        throw std::runtime_error("conversion failed");
 
     std::string result(buf.data(), conversion_status.ptr);
     std::transform(result.begin(), result.end(), result.begin(), ft_to_upper);
