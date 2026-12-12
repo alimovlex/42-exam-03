@@ -53,13 +53,13 @@ def shadow_merge(list1: list[int], list2: list[int]) -> list[int]:
 
     pathlib.Path(file_name).write_text(cpp_code)
     subprocess.run([compiler, file_name, flags])
-    cmd_args = [executable, str(len(list1)), str(len(list2))]
-
-    for number in list1:
-        cmd_args.append(str(number))
-
-    for number in list2:
-        cmd_args.append(str(number))
+    cmd_args = [
+        executable,
+        str(len(list1)),
+        str(len(list2)),
+        *map(str, list1),
+        *map(str, list2)
+    ]
 
     result = subprocess.run(cmd_args, capture_output=True, text=True)
 
