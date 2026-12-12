@@ -4,8 +4,7 @@
 void ft_pattern_tracker(std::string &str)
 {
     int count = 0;
-    std::string::const_iterator itr;
-    for (itr = str.begin(); itr != str.end(); ++itr)
+    for (auto itr = str.begin(); itr != str.end(); ++itr)
     {
         if (std::isdigit(*itr) && *(itr + 1) == *itr + 1)
             count++;
