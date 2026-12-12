@@ -1,14 +1,41 @@
 #!/usr/bin/env python3
 import subprocess
+import pathlib
+
+cpp_code = r"""
+#include <iostream>
+#include <algorithm>
+
+int ft_string_permutation_checker(const std::string &s1, const std::string &s2)
+{
+    int status = std::is_permutation(s1.begin(), s1.end(), s2.begin(), s2.end());
+    return status;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc < 3)
+        return 1;
+    else
+    {
+        std::string s1 = *++argv;
+        std::string s2 = *++argv;
+        int status = ft_string_permutation_checker(s1, s2);
+        return status;
+    }
+}
+"""
 
 def string_permutation_checker(s1: str, s2: str) -> bool:
 
-    file_name = "string_permutation_checker.cpp"
+    file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
 
-    subprocess.call([compiler, file_name])
-    stdout = subprocess.call([executable, s1, s2])
+    pathlib.Path(file_name).write_text(cpp_code)
+    subprocess.run([compiler, file_name])
+    result = subprocess.run([executable, s1, s2])
+    stdout = result.returncode
     return stdout == 1
 
 
